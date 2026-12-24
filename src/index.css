@@ -1,0 +1,253 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-subtle: var(--bg-subtle);
+  --color-ink: var(--text-ink);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-hairline: var(--border-hairline);
+  --color-accent: var(--accent-main);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+}
+
+:root {
+  --bg-canvas: #f4f7fc;
+  --bg-surface: rgba(255, 255, 255, 0.72);
+  --bg-subtle: rgba(241, 245, 252, 0.65);
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.82);
+  --glass-edge: rgba(15, 23, 42, 0.08);
+  --glass-shadow: 0 20px 50px -22px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --text-ink: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border-hairline: rgba(15, 23, 42, 0.1);
+
+  --accent-main: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-secondary: #06b6d4;
+  --accent-soft: rgba(37, 99, 235, 0.11);
+  --accent-rgb: 37, 99, 235;
+  --accent-2-rgb: 6, 182, 212;
+}
+
+.dark {
+  --bg-canvas: #060913;
+  --bg-surface: rgba(15, 23, 42, 0.56);
+  --bg-subtle: rgba(30, 41, 59, 0.42);
+  --glass-bg: rgba(15, 23, 42, 0.46);
+  --glass-bg-strong: rgba(15, 23, 42, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-edge: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --text-ink: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --accent-soft: rgba(var(--accent-rgb), 0.18);
+}
+
+/* Curated dual-tone harmonious palettes for curvy mesh backdrop */
+[data-accent="cobalt"] {
+  --accent-main: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-secondary: #06b6d4;
+  --accent-rgb: 37, 99, 235;
+  --accent-2-rgb: 6, 182, 212;
+}
+.dark[data-accent="cobalt"] {
+  --accent-main: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-secondary: #22d3ee;
+  --accent-rgb: 59, 130, 246;
+  --accent-2-rgb: 34, 211, 238;
+}
+
+[data-accent="emerald"] {
+  --accent-main: #059669;
+  --accent-hover: #047857;
+  --accent-secondary: #0ea5e9;
+  --accent-rgb: 5, 150, 105;
+  --accent-2-rgb: 14, 165, 233;
+}
+.dark[data-accent="emerald"] {
+  --accent-main: #10b981;
+  --accent-hover: #34d399;
+  --accent-secondary: #38bdf8;
+  --accent-rgb: 16, 185, 129;
+  --accent-2-rgb: 56, 189, 248;
+}
+
+[data-accent="tangerine"] {
+  --accent-main: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-secondary: #ec4899;
+  --accent-rgb: 234, 88, 12;
+  --accent-2-rgb: 236, 72, 153;
+}
+.dark[data-accent="tangerine"] {
+  --accent-main: #f97316;
+  --accent-hover: #fb923c;
+  --accent-secondary: #f472b6;
+  --accent-rgb: 249, 115, 22;
+  --accent-2-rgb: 244, 114, 182;
+}
+
+[data-accent="violet"] {
+  --accent-main: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-secondary: #06b6d4;
+  --accent-rgb: 124, 58, 237;
+  --accent-2-rgb: 6, 182, 212;
+}
+.dark[data-accent="violet"] {
+  --accent-main: #8b5cf6;
+  --accent-hover: #a78bfa;
+  --accent-secondary: #22d3ee;
+  --accent-rgb: 139, 92, 246;
+  --accent-2-rgb: 34, 211, 238;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 320ms ease, color 320ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    outline-color: var(--accent-main);
+  }
+}
+
+/* Signature frosted-glass surfaces */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(28px) saturate(175%);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Soft curved preview wash (replaces old square blueprint lines) */
+.curved-wash {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(var(--accent-rgb), 0.14), transparent 52%),
+    radial-gradient(circle at 86% 82%, rgba(var(--accent-2-rgb), 0.14), transparent 52%),
+    var(--bg-subtle);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes wave-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3%, 14px, 0) scale(1.03);
+  }
+}
+
+@keyframes orb-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -28px, 0) scale(1.06);
+  }
+}
+
+.animate-wave-slow {
+  animation: wave-drift 18s ease-in-out infinite;
+}
+
+.animate-orb-a {
+  animation: orb-float 16s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: orb-float 21s ease-in-out infinite reverse;
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-float {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-float,
+  .animate-wave-slow,
+  .animate-orb-a,
+  .animate-orb-b {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
